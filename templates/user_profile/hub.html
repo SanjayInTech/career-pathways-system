@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Candidate Hub{% endblock %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="fw-bold mb-1">Career Opportunities</h2>
+        <p class="text-muted">Explore active job openings and professional pathways.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% if opportunities %}
+        {% for o in opportunities %}
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 p-4 border-0 shadow-sm">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h5 class="fw-bold text-brand mb-0">{{ o.title }}</h5>
+                    <span class="small text-muted">{{ o.partner.organization_name }}</span>
+                </div>
+                <div class="mb-4">
+                    <p class="text-muted small text-truncate-3 m-0">{{ o.details }}</p>
+                </div>
+                <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
+                    <span class="small text-muted">Closing: {{ o.closing_date.strftime('%b %d, %Y') }}</span>
+                    {% if o.id in logged_ids %}
+                        <button class="btn btn-sm btn-secondary opacity-50 px-3 py-2" disabled>Applied</button>
+                    {% else %}
+                        <a href="{{ url_for('user_profile.submit_interest', o_id=o.id) }}" class="btn btn-sm btn-brand px-3 py-2">Express Interest</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12 text-center py-5">
+            <div class="card py-5 bg-white border-dashed text-muted">
+                No active opportunities found at this time. Check back later!
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

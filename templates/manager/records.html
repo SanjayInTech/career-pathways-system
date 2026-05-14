@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}System Records{% endblock %}
+
+{% block content %}
+<h3 class="fw-bold mb-4">System Records</h3>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr class="text-muted small fw-bold">
+                        <th class="ps-4 py-3">OPENING</th>
+                        <th>PARTNER</th>
+                        <th>SUBMISSIONS</th>
+                        <th class="text-end pe-4">LATEST STATE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for o in openings %}
+                    <tr>
+                        <td class="ps-4">
+                            <div class="fw-bold">{{ o.title }}</div>
+                            <div class="small text-muted">Posted: {{ o.timestamp.strftime('%Y-%m-%d') }}</div>
+                        </td>
+                        <td>{{ o.partner.organization_name }}</td>
+                        <td>
+                            <span class="badge bg-secondary-subtle text-secondary px-3 rounded-pill fw-bold">{{ o.submissions|length }}</span>
+                        </td>
+                        <td class="text-end pe-4">
+                            <span class="badge badge-status bg-info-subtle text-info">{{ o.current_state }}</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

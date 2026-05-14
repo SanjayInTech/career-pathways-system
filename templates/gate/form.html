@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}System Access{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card p-5 shadow-lg">
+            <h3 class="fw-bold mb-4 text-center">System Access</h3>
+            <form method="POST">
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold text-muted">ID NAME</label>
+                    <input type="text" name="id_name" class="form-control form-control-lg border-2" placeholder="Enter ID" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold text-muted">SECURITY CODE</label>
+                    <input type="password" name="security_code" class="form-control form-control-lg border-2" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-brand w-100 py-3">Validate & Enter</button>
+            </form>
+            <div class="mt-5 text-center small text-muted">
+                Need an account? <a href="{{ url_for('gate.join_candidate') }}" class="text-brand text-decoration-none fw-bold">Join as Candidate</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

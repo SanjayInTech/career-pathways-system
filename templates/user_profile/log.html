@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Activity Log{% endblock %}
+
+{% block content %}
+<h3 class="fw-bold mb-4">My Activity Log</h3>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr class="text-muted small fw-bold">
+                        <th class="ps-4 py-3">OPENING TITLE</th>
+                        <th>PARTNER</th>
+                        <th>SUBMITTED ON</th>
+                        <th class="text-end pe-4">STATUS / OUTCOME</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in submissions %}
+                    <tr>
+                        <td class="ps-4">
+                            <div class="fw-bold">{{ s.opening.title }}</div>
+                        </td>
+                        <td>{{ s.opening.partner.organization_name }}</td>
+                        <td class="small">{{ s.submission_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td class="text-end pe-4">
+                            <span class="badge badge-status 
+                                {{ 'bg-primary-subtle text-primary' if s.outcome == 'Submitted' }}
+                                {{ 'bg-info-subtle text-info' if s.outcome == 'Shortlisted' }}
+                                {{ 'bg-success-subtle text-success' if s.outcome == 'Selected' }}
+                                {{ 'bg-danger-subtle text-danger' if s.outcome == 'Rejected' }}">
+                                {{ s.outcome }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-5 text-muted small">You haven't applied to any openings yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

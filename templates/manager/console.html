@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}Management Console{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card p-4 text-center">
+            <h6 class="text-muted small fw-bold">TOTAL CANDIDATES</h6>
+            <h2 class="fw-bold text-brand">{{ metrics.total_candidates }}</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 text-center">
+            <h6 class="text-muted small fw-bold">CORPORATE PARTNERS</h6>
+            <h2 class="fw-bold text-brand">{{ metrics.total_partners }}</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 text-center">
+            <h6 class="text-muted small fw-bold">ACTIVE OPENINGS</h6>
+            <h2 class="fw-bold text-brand">{{ metrics.total_openings }}</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 text-center">
+            <h6 class="text-muted small fw-bold">SUBMISSIONS</h6>
+            <h2 class="fw-bold text-brand">{{ metrics.total_submissions }}</h2>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-transparent border-0 py-3">
+                <h5 class="fw-bold mb-0">Pending Partnerships</h5>
+            </div>
+            <div class="card-body">
+                {% if awaiting_partners %}
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr class="small text-muted">
+                                <th>Partner</th>
+                                <th>Contact</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for p in awaiting_partners %}
+                            <tr>
+                                <td class="fw-semibold">{{ p.organization_name }}</td>
+                                <td class="small">{{ p.contact_person }}</td>
+                                <td>
+                                    <div class="btn-group">
+                                        <a href="{{ url_for('manager.partner_action', p_id=p.id, task='verify') }}" class="btn btn-sm btn-success">Verify</a>
+                                        <a href="{{ url_for('manager.partner_action', p_id=p.id, task='dismiss') }}" class="btn btn-sm btn-outline-danger">Dismiss</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted small">No pending verifications.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-transparent border-0 py-3">
+                <h5 class="fw-bold mb-0">Opening Approvals</h5>
+            </div>
+            <div class="card-body">
+                {% if awaiting_openings %}
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr class="small text-muted">
+                                <th>Title</th>
+                                <th>Partner</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for o in awaiting_openings %}
+                            <tr>
+                                <td class="fw-semibold">{{ o.title }}</td>
+                                <td class="small">{{ o.partner.organization_name }}</td>
+                                <td>
+                                    <div class="btn-group">
+                                        <a href="{{ url_for('manager.opening_action', o_id=o.id, task='authorize') }}" class="btn btn-sm btn-success">Authorize</a>
+                                        <a href="{{ url_for('manager.opening_action', o_id=o.id, task='decline') }}" class="btn btn-sm btn-outline-danger">Decline</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted small">No openings awaiting review.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

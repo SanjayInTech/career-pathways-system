@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile Settings{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-5 shadow-sm border-0">
+            <h3 class="fw-bold mb-4">Profile Settings</h3>
+            <form method="POST" enctype="multipart/form-data">
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold text-muted">LEGAL FULL NAME</label>
+                    <input type="text" name="full_name" class="form-control border-2" value="{{ candidate.full_name }}" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold text-muted">CONTACT NUMBER</label>
+                    <input type="text" name="phone" class="form-control border-2" value="{{ candidate.phone_number }}" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold text-muted">RESUME / CV (PDF Preferred)</label>
+                    <input type="file" name="cv_doc" class="form-control border-2">
+                    {% if candidate.cv_file %}
+                    <div class="mt-2 text-muted small">Current Document: <a href="/{{ candidate.cv_file }}" target="_blank" class="text-brand fw-bold text-decoration-none">View File</a></div>
+                    {% endif %}
+                </div>
+                <hr class="my-4 opacity-10">
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-brand py-3 fw-bold">Save Profile Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

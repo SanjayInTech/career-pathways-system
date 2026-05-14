@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Corporate Workspace{% endblock %}
+
+{% block content %}
+<div class="row g-4 align-items-center mb-5">
+    <div class="col-md-8">
+        <h2 class="fw-bold mb-1">Corporate Workspace</h2>
+        <p class="text-muted mb-0">{{ partner.organization_name }} Dashboard</p>
+    </div>
+    <div class="col-md-4 text-md-end">
+        <a href="{{ url_for('partner.post_opening') }}" class="btn btn-brand shadow-sm">Post New Opening</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% if listings %}
+        {% for o in listings %}
+        <div class="col-md-6">
+            <div class="card h-100 p-4">
+                <div class="d-flex justify-content-between mb-3">
+                    <h5 class="fw-bold mb-0 text-brand">{{ o.title }}</h5>
+                    <span class="badge badge-status 
+                        {{ 'bg-success-subtle text-success' if o.current_state == 'Approved' }}
+                        {{ 'bg-warning-subtle text-warning' if o.current_state == 'Pending' }}
+                        {{ 'bg-danger-subtle text-danger' if o.current_state == 'Rejected' }}">
+                        {{ o.current_state }}
+                    </span>
+                </div>
+                <p class="text-muted small text-truncate-3 mb-4">{{ o.details }}</p>
+                <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top">
+                    <div>
+                        <a href="{{ url_for('partner.view_inbox', o_id=o.id) }}" class="small text-decoration-none fw-bold me-3">View Submissions ({{ o.submissions|length }})</a>
+                    </div>
+                    <div>
+                        <a href="{{ url_for('partner.modify_opening', o_id=o.id) }}" class="btn btn-sm btn-outline-secondary me-1 border-0">Edit</a>
+                        <a href="{{ url_for('partner.withdraw_opening', o_id=o.id) }}" class="btn btn-sm btn-outline-danger border-0" onclick="return confirm('Withdraw this opening?')">Withdraw</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12 text-center py-5">
+            <div class="card p-5 border-dashed bg-transparent">
+                <p class="text-muted mb-0">No active listings. Start by posting an opening.</p>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

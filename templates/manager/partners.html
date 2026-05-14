@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Partner Audit{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold">Partner Audit</h3>
+    <form class="d-flex w-50" method="GET">
+        <input class="form-control me-2 border-2" type="search" name="query" placeholder="Filter by name..." value="{{ query }}">
+        <button class="btn btn-brand" type="submit">Filter</button>
+    </form>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr class="text-muted small fw-bold">
+                        <th class="ps-4 py-3">ORGANIZATION</th>
+                        <th>CONTACT</th>
+                        <th>STATUS</th>
+                        <th class="text-end pe-4">OPERATIONS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in partners %}
+                    <tr>
+                        <td class="ps-4">
+                            <div class="fw-bold">{{ p.organization_name }}</div>
+                            <div class="small text-muted">{{ p.web_address or 'No website' }}</div>
+                        </td>
+                        <td>{{ p.contact_person }}</td>
+                        <td>
+                            <span class="badge badge-status 
+                                {{ 'bg-success-subtle text-success' if p.verification_status == 'Approved' }}
+                                {{ 'bg-warning-subtle text-warning' if p.verification_status == 'Pending' }}
+                                {{ 'bg-danger-subtle text-danger' if p.verification_status in ['Rejected', 'Blacklisted'] }}">
+                                {{ p.verification_status }}
+                            </span>
+                        </td>
+                        <td class="text-end pe-4">
+                            {% if p.verification_status == 'Blacklisted' %}
+                                <a href="{{ url_for('manager.partner_action', p_id=p.id, task='restore') }}" class="btn btn-sm btn-outline-success">Restore</a>
+                            {% else %}
+                                <a href="{{ url_for('manager.partner_action', p_id=p.id, task='suspend') }}" class="btn btn-sm btn-outline-danger">Suspend</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

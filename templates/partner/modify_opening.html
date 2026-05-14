@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Modify Opening{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card p-5 shadow-lg">
+            <h3 class="fw-bold mb-4">Modify Opening</h3>
+            <div class="alert alert-warning small border-0 py-2">Changing details will trigger a re-moderation process.</div>
+            <form method="POST">
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold">Job Title</label>
+                    <input type="text" name="job_name" class="form-control border-2 shadow-none" value="{{ opening.title }}" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold">Description</label>
+                    <textarea name="job_info" class="form-control border-2 shadow-none" rows="5" required>{{ opening.details }}</textarea>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold">Preferences</label>
+                    <textarea name="job_reqs" class="form-control border-2 shadow-none" rows="3" required>{{ opening.preferences }}</textarea>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold">Closing Date</label>
+                    <input type="date" name="expiry" class="form-control border-2 shadow-none" value="{{ opening.closing_date.strftime('%Y-%m-%d') }}" required>
+                </div>
+                <div class="d-grid mt-5">
+                    <button type="submit" class="btn btn-brand py-3 fw-bold">Update & Re-publish</button>
+                    <a href="{{ url_for('partner.workspace') }}" class="btn btn-link text-muted small mt-2">Discard Changes</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

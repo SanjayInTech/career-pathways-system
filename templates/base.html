@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Pathways - {% block title %}{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #0d9488;
+            --brand-secondary: #0f172a;
+            --surface-bg: #f8fafc;
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+        }
+        body {
+            font-family: var(--font-main);
+            background-color: var(--surface-bg);
+            color: #1e293b;
+        }
+        .navbar {
+            background-color: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--brand-primary) !important;
+            letter-spacing: -0.5px;
+        }
+        .card {
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+        }
+        .btn-brand {
+            background-color: var(--brand-primary);
+            color: white;
+            border: none;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 0.6rem 1.8rem;
+            transition: all 0.3s;
+        }
+        .btn-brand:hover {
+            background-color: #0c8074;
+            transform: translateY(-2px);
+            color: white;
+        }
+        .badge-status {
+            padding: 0.5em 1em;
+            border-radius: 100px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg mb-5 sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">Career Pathways</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="topNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    {% if current_user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="{{ url_for('index') }}">Home</a>
+                        </li>
+                        {% if current_user.access_level == 'admin' %}
+                            <li class="nav-item"><a class="nav-link px-3" href="{{ url_for('manager.partner_list') }}">Partners</a></li>
+                            <li class="nav-item"><a class="nav-link px-3" href="{{ url_for('manager.candidate_list') }}">Candidates</a></li>
+                            <li class="nav-item"><a class="nav-link px-3" href="{{ url_for('manager.records') }}">System Logs</a></li>
+                        {% elif current_user.access_level == 'company' %}
+                            <li class="nav-item"><a class="nav-link px-3" href="{{ url_for('partner.workspace') }}">Listings</a></li>
+                        {% elif current_user.access_level == 'student' %}
+                            <li class="nav-item"><a class="nav-link px-3" href="{{ url_for('user_profile.activity_log') }}">My Log</a></li>
+                            <li class="nav-item"><a class="nav-link px-3" href="{{ url_for('user_profile.settings') }}">Profile</a></li>
+                        {% endif %}
+                        <li class="nav-item">
+                            <span class="nav-link text-muted ms-3">/ {{ current_user.username }}</span>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a class="btn btn-sm btn-outline-danger" href="{{ url_for('gate.exit_system') }}">Logout</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="{{ url_for('gate.entry') }}">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="{{ url_for('gate.join_candidate') }}">Sign Up</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-sm btn-brand ms-2" href="{{ url_for('gate.join_partner') }}">For Partners</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with flashes = get_flashed_messages(with_categories=true) %}
+            {% if flashes %}
+                {% for level, msg in flashes %}
+                    <div class="alert alert-{{ level if level != 'error' else 'danger' }} alert-dismissible fade show border-0 shadow-sm" role="alert">
+                        {{ msg }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

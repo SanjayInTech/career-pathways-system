@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Post Opening{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card p-5 shadow-lg">
+            <h3 class="fw-bold mb-4">Post New Opening</h3>
+            <form method="POST">
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold">Job Title / Designation</label>
+                    <input type="text" name="job_name" class="form-control border-2 shadow-none" placeholder="e.g. Lead Technologist" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold">Description & Responsibilities</label>
+                    <textarea name="job_info" class="form-control border-2 shadow-none" rows="5" required></textarea>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold">Candidate Preferences (Eligibility)</label>
+                    <textarea name="job_reqs" class="form-control border-2 shadow-none" rows="3" placeholder="e.g. Master's in CS, 2+ Years Exp" required></textarea>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold">Closing Date</label>
+                    <input type="date" name="expiry" class="form-control border-2 shadow-none" required>
+                </div>
+                <div class="d-grid mt-5">
+                    <button type="submit" class="btn btn-brand py-3 fw-bold">Publish to Moderator</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Submission Inbox{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1">
+                <li class="breadcrumb-item small"><a href="{{ url_for('partner.workspace') }}">Workspace</a></li>
+                <li class="breadcrumb-item active small" aria-current="page">Inbox</li>
+            </ol>
+        </nav>
+        <h2 class="fw-bold mb-0">{{ opening.title }} - Inbox</h2>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr class="text-muted small fw-bold">
+                        <th class="ps-4 py-3">CANDIDATE</th>
+                        <th>CONTACT</th>
+                        <th>CV DOCUMENT</th>
+                        <th>CURRENT STATUS</th>
+                        <th class="text-end pe-4">ACTION</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in opening.submissions %}
+                    <tr>
+                        <td class="ps-4">
+                            <div class="fw-bold">{{ s.candidate.full_name }}</div>
+                            <div class="small text-muted">Applied: {{ s.submission_date.strftime('%Y-%m-%d') }}</div>
+                        </td>
+                        <td>{{ s.candidate.phone_number }}</td>
+                        <td>
+                            {% if s.candidate.cv_file %}
+                            <a href="/{{ s.candidate.cv_file }}" target="_blank" class="text-brand fw-bold text-decoration-none small">Download Document</a>
+                            {% else %}
+                            <span class="text-muted small">Not provided</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="badge badge-status bg-secondary-subtle text-secondary">{{ s.outcome }}</span>
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="btn-group">
+                                <a href="{{ url_for('partner.finalize_submission', s_id=s.id, state='Shortlisted') }}" class="btn btn-sm btn-outline-primary">Shortlist</a>
+                                <a href="{{ url_for('partner.finalize_submission', s_id=s.id, state='Selected') }}" class="btn btn-sm btn-success">Select</a>
+                                <a href="{{ url_for('partner.finalize_submission', s_id=s.id, state='Rejected') }}" class="btn btn-sm btn-outline-danger">Reject</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted small">No submissions received for this opening yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
